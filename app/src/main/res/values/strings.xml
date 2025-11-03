@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">foodaichat</string>
+
+    <!-- Added Phase 1 UI strings -->
+    <string name="splash_title">FoodAI Chat</string>
+    <string name="splash_sub">Gợi ý món ăn &amp; công thức</string>
+    <string name="start_button">Bắt Đầu</string>
+    <string name="logo_desc">app logo</string>
+
+    <!-- Phase 2 strings -->
+    <string name="user_message">User message</string>
+    <string name="ai_message">AI message</string>
+
+    <!-- Phase 3 strings -->
+    <string name="open_drawer">Open navigation</string>
+    <string name="close_drawer">Close navigation</string>
+    <string name="history_title">Lịch sử trò chuyện</string>
+    <string name="menu_title">Menu</string>
+    <string name="nav_new_chat">New Chat</string>
+    <string name="nav_favorites">Favorite Recipes</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_exit">Exit</string>
+    <string name="chat_item_title_placeholder">Chat title</string>
+    <string name="chat_item_messages_format">%1$d messages</string>
+    <string name="chat_item_messages_default">%1$d messages</string>
+    <string name="search_history_hint">Tìm kiếm lịch sử…</string>
+
+    <!-- Phase 4 strings -->
+    <string name="chat_item_time_default">1 giờ trước</string>
+
+    <!-- API Key settings strings -->
+    <string name="hint_api_key">Enter AI API key</string>
+    <string name="hint_api_url">API URL (e.g. https://console.groq.com/v1/chat/completions)</string>
+    <string name="hint_ai_model">AI Model (e.g. groq-1)</string>
+    <string name="save">Save</string>
+    <string name="test">Test</string>
+    <string name="clear">Clear</string>
+    <string name="hint_type_message">Type a message…</string>
+    <string name="choose_model">Chọn model</string>
+    <string name="clear_history">Xóa lịch sử</string>
+
+    <!-- New UI strings -->
+    <string name="label_model">Model</string>
+    <string name="label_new_chat">+ Chat Mới</string>
+    <string name="cd_new_chat">Bắt đầu chat mới</string>
+
+    <!-- Header/title strings -->
+    <string name="settings_title">Cấu hình API</string>
+    <string name="chat_item_summary_format">%1$d messages — model: %2$s</string>
+    <string name="cd_navigate_up">Quay lại</string>
+    <string name="label_api_key">API Key</string>
+    <string name="label_endpoint">Endpoint</string>
+</resources>

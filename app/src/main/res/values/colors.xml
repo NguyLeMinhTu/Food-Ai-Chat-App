@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="groq_green">#00FF88</color>
+    <color name="groq_blue">#0066FF</color>
+    <color name="chat_background">#0F0F0F</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="groq_orange">#FF6B35</color>
+</resources>
