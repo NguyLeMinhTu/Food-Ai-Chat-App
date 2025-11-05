@@ -21,4 +21,8 @@ public interface MessageDao {
     // Xóa tất cả messages
     @Query("DELETE FROM messages")
     void deleteAll();
+
+    // Xóa tất cả messages thuộc về chatId
+    @Query("DELETE FROM messages WHERE chatId = :chatId")
+    void deleteByChatId(long chatId);
 }

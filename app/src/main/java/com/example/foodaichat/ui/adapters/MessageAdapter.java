@@ -64,7 +64,7 @@ public class MessageAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (messages != null) items.addAll(messages);
         notifyDataSetChanged();
     }
-
+    // Tôi muốn nấu mì cay
     // Accept the project's Message entity list and map it to ChatMessage
     public void setProjectMessages(List<Message> projectMessages) {
         items.clear();

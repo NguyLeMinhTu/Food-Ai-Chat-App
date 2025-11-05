@@ -184,7 +184,7 @@ public class MainChatActivity extends AppCompatActivity {
                 vm.appendAiMessage(aiText);
             }
         });
-
+        //
         // Hiển thị lỗi dưới dạng bong bóng trợ lý (để người dùng thấy phản hồi lỗi)
         vm.getLastError().observe(this, err -> {
             if (err != null && !err.isEmpty()) {

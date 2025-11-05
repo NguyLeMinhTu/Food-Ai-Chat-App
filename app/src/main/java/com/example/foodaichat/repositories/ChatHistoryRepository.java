@@ -71,4 +71,22 @@ public class ChatHistoryRepository {
             refreshSummaries();
         });
     }
+
+    // Xóa một cuộc trò chuyện và tất cả message liên quan
+    public void deleteConversation(long chatId) {
+        exec.execute(() -> {
+            db.messageDao().deleteByChatId(chatId);
+            db.chatDao().deleteById(chatId);
+            refreshSummaries();
+        });
+    }
+
+    // Cập nhật tiêu đề cuộc trò chuyện
+    public void updateTitle(long chatId, String newTitle) {
+        exec.execute(() -> {
+            long now = new Date().getTime();
+            db.chatDao().updateTitle(chatId, newTitle, now);
+            refreshSummaries();
+        });
+    }
 }

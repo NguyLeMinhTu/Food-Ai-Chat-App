@@ -1,19 +1,17 @@
 package com.example.foodaichat.ui.activities;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
@@ -24,8 +22,6 @@ import com.example.foodaichat.data.database.entities.ChatEntity;
 import com.example.foodaichat.repositories.ChatHistoryRepository;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class ChatHistoryActivity extends AppCompatActivity {
     private ChatHistoryRepository historyRepo;
@@ -82,6 +78,59 @@ public class ChatHistoryActivity extends AppCompatActivity {
         };
         list.setAdapter(adapter);
 
+        // NEW: khi click vào 1 item, mở dialog chi tiết cho phép xem/sửa/xóa
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            ChatEntity selected = adapter.getItem(position);
+            if (selected == null) return;
+
+            // Xây dialog hiển thị thông tin và các tùy chọn
+            AlertDialog.Builder b = new AlertDialog.Builder(ChatHistoryActivity.this);
+            b.setTitle(selected.title != null && !selected.title.isEmpty() ? selected.title : ("Conversation " + selected.id));
+            String model = selected.modelUsed != null ? selected.modelUsed : "-";
+            String body = "Model: " + model + "\n" + "Messages: " + selected.messageCount + "\n" + "Created: " + android.text.format.DateFormat.format("yyyy-MM-dd", selected.createdAt);
+            b.setMessage(body);
+
+            b.setPositiveButton("Sửa tiêu đề", (dialog, which) -> {
+                // Hiện input dialog để sửa title
+                android.widget.EditText input = new android.widget.EditText(ChatHistoryActivity.this);
+                input.setText(selected.title != null ? selected.title : "");
+                new AlertDialog.Builder(ChatHistoryActivity.this)
+                    .setTitle("Sửa tiêu đề")
+                    .setView(input)
+                    .setPositiveButton("Lưu", (d2, w2) -> {
+                        String newTitle = input.getText() != null ? input.getText().toString().trim() : "";
+                        if (!newTitle.isEmpty()) {
+                            historyRepo.updateTitle(selected.id, newTitle);
+                        }
+                    })
+                    .setNegativeButton("Hủy", null)
+                    .show();
+            });
+
+            b.setNeutralButton("Xem", (dialog, which) -> {
+                // Hiện dialog đơn giản chứa nội dung tóm tắt
+                new AlertDialog.Builder(ChatHistoryActivity.this)
+                    .setTitle("Chi tiết cuộc trò chuyện")
+                    .setMessage(body)
+                    .setPositiveButton("Đóng", null)
+                    .show();
+            });
+
+            b.setNegativeButton("Xóa", (dialog, which) -> {
+                // Confirm delete
+                new AlertDialog.Builder(ChatHistoryActivity.this)
+                    .setTitle("Xác nhận xóa")
+                    .setMessage("Bạn có chắc muốn xóa cuộc trò chuyện này không? Hành động này không thể hoàn tác.")
+                    .setPositiveButton("Xóa", (d2, w2) -> {
+                        historyRepo.deleteConversation(selected.id);
+                    })
+                    .setNegativeButton("Hủy", null)
+                    .show();
+            });
+
+            b.show();
+        });
+
         // lắng nghe dữ liệu lịch sử từ repository
         historyRepo.getConversationSummaries().observe(this, s -> {
             allItems.clear();
@@ -90,36 +139,6 @@ public class ChatHistoryActivity extends AppCompatActivity {
             if (s != null) adapter.addAll(s);
             adapter.notifyDataSetChanged();
         });
-
-        // ghi đè chức năng tìm kiếm
-        EditText search = findViewById(com.example.foodaichat.R.id.edit_search_history);
-        if (search != null) {
-            search.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    String q = s == null ? "" : s.toString().toLowerCase(Locale.getDefault()).trim();
-                    adapter.clear();
-                    if (q.isEmpty()) {
-                        adapter.addAll(allItems);
-                    } else {
-                        for (ChatEntity c : allItems) {
-                            String title = c.title == null ? "" : c.title.toLowerCase(Locale.getDefault());
-                            String model = c.modelUsed == null ? "" : c.modelUsed.toLowerCase(Locale.getDefault());
-                            if (title.contains(q) || model.contains(q)) {
-                                adapter.add(c);
-                            }
-                        }
-                    }
-                    adapter.notifyDataSetChanged();
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) { }
-            });
-        }
 
         Button clear = findViewById(com.example.foodaichat.R.id.button_clear_history);
         View bottom = findViewById(com.example.foodaichat.R.id.bottom_controls);
@@ -136,4 +155,25 @@ public class ChatHistoryActivity extends AppCompatActivity {
             // UI will update via LiveData observer when cleared
         });
     }
+
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_chat_history, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        if (item.getItemId() == R.id.action_settings) {
+            // Open settings activity
+            try {
+                startActivity(new android.content.Intent(this, com.example.foodaichat.ui.activities.ApiKeySettingsActivity.class));
+            } catch (Exception e) {
+                android.widget.Toast.makeText(this, "Không thể mở cài đặt", android.widget.Toast.LENGTH_SHORT).show();
+            }
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
 }

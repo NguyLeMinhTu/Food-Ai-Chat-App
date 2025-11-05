@@ -74,13 +74,14 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="6dp" />
 
+
             <EditText
                 android:id="@+id/edit_api_url"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autofillHints="username"
                 android:hint="@string/hint_api_url"
-                android:inputType="textUri"
-                android:autofillHints="username" />
+                android:inputType="textUri" />
 
         </LinearLayout>
 

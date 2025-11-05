@@ -15,6 +15,6 @@
         android:id="@+id/list_models"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:dividerHeight="8dp"/>
+        android:dividerHeight="8dp" />
 
 </LinearLayout>

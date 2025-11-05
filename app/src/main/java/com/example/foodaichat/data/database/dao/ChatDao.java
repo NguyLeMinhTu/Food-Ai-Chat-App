@@ -26,4 +26,12 @@ public interface ChatDao {
     // Xóa tất cả cuộc trò chuyện (dùng cho xóa test hoặc reset)
     @Query("DELETE FROM chats")
     void deleteAll();
+
+    // Xóa một cuộc trò chuyện theo id
+    @Query("DELETE FROM chats WHERE id = :id")
+    void deleteById(long id);
+
+    // Cập nhật tiêu đề (title) và updatedAt cho một cuộc trò chuyện
+    @Query("UPDATE chats SET title = :title, updatedAt = :updatedAt WHERE id = :id")
+    void updateTitle(long id, String title, long updatedAt);
 }
